@@ -13,3 +13,4 @@ The NativeCode Mobile Framework aims to be the swiss-army knife needed to build 
 
 ### Xamarin.Forms packages
 - NativeCode.Mobile.Core.XamarinForms
+- NativeCode.Mobile.Core.XamarinForms.Droid
