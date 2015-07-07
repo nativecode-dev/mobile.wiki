@@ -23,6 +23,10 @@ ViewModels should not know about the controls on a view nor be able to interact 
 
 ViewModels should handle navigation because navigation is a behavior within the app. Clicking on a button should fire a `Command` that knows what to do in response to that event. Hence, the NavigableViewModel class provides a `IViewModelNavigator` instance to allow `Command`s to change views and automatically bind ViewModels to the new View.
 
+**Avoid using `NavigationPage` and prefer `WithNavigation`**
+
+Avoid using a `NavigationPage` and instead prefer to push pages using the `WithNavigation` extension. You can use the extension method with any page and should prefer it because it knows how to handle opening/closing the drawer for `MasterDetailPage`s.
+
 ### Presentation
 
 Within the core Presentation namespace, you'll find the following types defined:
