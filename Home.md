@@ -13,7 +13,7 @@ Below are some of the tenets that we want to strive for in the framework.
 
 Below are some of the features that are built into the framework.
 
-- Abstracted concurrent collections through `ICollectionFactory`.
+- Abstracted concurrent collections through [`ICollectionFactory`](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Collections/ICollectionFactory.cs).
 - Built-in app bootstrapping for consolidated app initialization.
 - Built-in extensible dependency injection using constructors.
 - Built-in abstracted logging.
