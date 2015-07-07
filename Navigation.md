@@ -20,3 +20,21 @@ ViewModels should not know about the controls on a view nor be able to interact 
 **ViewModels Should Handle Navigation**
 
 ViewModels should handle navigation because navigation is a behavior within the app. Clicking on a button should fire a `Command` that knows what to do in response to that event. Hence, the NavigableViewModel class provides a `IViewModelNavigator` instance to allow `Command`s to change views and automatically bind ViewModels to the new View.
+
+### Presentation
+
+Within the core Presentation namespace, you'll find the following types defined:
+- IViewModelNavigator
+- IViewModelNavigatorProvider
+- ViewModel
+- NavigableViewModel
+
+**ViewModel**
+
+The `ViewModel` class represents the most basic form of a ViewModel. We take advantage of the [Fody PropertyChanged](https://github.com/Fody/PropertyChanged) library in order to implement the `INotifyPropertyChanged` at compile-time while avoiding boilerplate code. When you import the NuGet package, it should automatically add this package as a requirement as well as provide a **FodyWeavers.xml** file. The class makes a Title and IsBusy property available to all derived types that can be bound to the view.
+
+**NavigableViewModel**
+
+The `NavigableViewModel` is a `ViewModel`-derived type that includes support for navigation. As such, it supports the use of the `IViewModelNavigator` and `IViewModelNavigatorProvider` interfaces. When instantiated, it will resolve a dependency to `IViewModelNavigatorProvider` through a service location call in the constructor. Once the dependency is resolved, the Navigator property makes use of this factory in order to retrieve the current `IViewModelNavigator` instance available for the current context. No matter if you use `NavigationPage`s, `MasterDetailPage`s, or a combination of both, the default implementation will know how to resolve the correct one for the current context.
+
+You should use the `NavigableViewModel` more often than the `ViewModel` class as most ViewModels will want to provide navigation of some sort. Only for data that lives in a collection should derive from `ViewModel` and only if they have no need to navigate.
