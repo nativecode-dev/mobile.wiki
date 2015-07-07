@@ -24,10 +24,10 @@ ViewModels should handle navigation because navigation is a behavior within the 
 ### Presentation
 
 Within the core Presentation namespace, you'll find the following types defined:
-- IViewModelNavigator
-- IViewModelNavigatorProvider
-- ViewModel
-- NavigableViewModel
+- [IViewModelNavigator](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Presentation/IViewModelNavigator.cs)
+- [IViewModelNavigatorProvider](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Presentation/IViewModelNavigatorProvider.cs)
+- [ViewModel](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Presentation/ViewModel.cs)
+- [NavigableViewModel](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Presentation/ViewModel.cs)
 
 **ViewModel**
 
