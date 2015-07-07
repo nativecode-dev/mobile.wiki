@@ -24,11 +24,11 @@ Below are some of the features that are built into the framework.
 ## Packages
 
 ### Platform agnostic packages
-- NativeCode.Mobile.Core
+- [NativeCode.Mobile.Core](https://www.nuget.org/packages/NativeCode.Mobile.Core/)
 
 ### Xamarin packages
-- NativeCode.Mobile.Core.Droid
+- [NativeCode.Mobile.Core.Droid](https://www.nuget.org/packages/NativeCode.Mobile.Core.Droid/)
 
 ### Xamarin.Forms packages
-- NativeCode.Mobile.Core.XamarinForms
-- NativeCode.Mobile.Core.XamarinForms.Droid
+- [NativeCode.Mobile.Core.XamarinForms](https://www.nuget.org/packages/NativeCode.Mobile.Core.XamarinForms/)
+- [NativeCode.Mobile.Core.XamarinForms.Droid](https://www.nuget.org/packages/NativeCode.Mobile.Core.XamarinForms.Droid/)
