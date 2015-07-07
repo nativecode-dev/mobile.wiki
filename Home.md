@@ -3,6 +3,24 @@
 ## Project Goals
 The NativeCode Mobile Framework aims to be the swiss-army knife needed to build cross-platform mobile apps. By unifying the framework across Xamarin.Android, Xamarin.iOS, and Xamarin.Forms, it provides a single set of development patterns.
 
+Below are some of the tenets that we want to strive for in the framework.
+
+- Minimal framework setup and configuration.
+- None to minimal amount of code-behind in views.
+- Clean separation of View and ViewModel with each able to live in separate assemblies.
+- Navigation from ViewModel to ViewModel.
+- Smarter navigation when using `NavigationPage` or `MasterDetailPage`.
+
+Below are some of the features that are built into the framework.
+
+- Abstracted concurrent collections through `ICollectionFactory`.
+- Built-in app bootstrapping for consolidated app initialization.
+- Built-in extensible dependency injection using constructors.
+- Built-in abstracted logging.
+- Built-in localization support through code and binding.
+- Built-in background processing.
+- Built-in platform services like `IDeviceInformant` and `IStorageProvider`.
+
 ## Packages
 
 ### Platform agnostic packages
