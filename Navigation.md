@@ -38,3 +38,11 @@ The `ViewModel` class represents the most basic form of a ViewModel. We take adv
 The `NavigableViewModel` is a `ViewModel`-derived type that includes support for navigation. As such, it supports the use of the `IViewModelNavigator` and `IViewModelNavigatorProvider` interfaces. When instantiated, it will resolve a dependency to `IViewModelNavigatorProvider` through a service location call in the constructor. Once the dependency is resolved, the Navigator property makes use of this factory in order to retrieve the current `IViewModelNavigator` instance available for the current context. No matter if you use `NavigationPage`s, `MasterDetailPage`s, or a combination of both, the default implementation will know how to resolve the correct one for the current context.
 
 You should use the `NavigableViewModel` more often than the `ViewModel` class as most ViewModels will want to provide navigation of some sort. Only for data that lives in a collection should derive from `ViewModel` and only if they have no need to navigate.
+
+**PresentationFactoryRegistry**
+
+The `PresentationFactoryRegistry` static instance allows registration with the current DI container of View and ViewModel bindings. Simply call one of the `PresentationFactoryRegistry.Register` (either generic or non-generic) and it will create a binding that gets resolved when the `IViewModelNavigator` needs to Push/Pop ViewModels.
+
+**PresentationFactory**
+
+Rarely needed as most of the time you should use the **Navigator** property on the `NavigableViewModel` to move around your app. But should you have an instance where you want a `Page` instance directly that's been resolved and bound, you can use the `PresentationFactory.GetViewFor<TViewModel>` method to get a `Page` that you can then set.
