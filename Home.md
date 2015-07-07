@@ -19,7 +19,7 @@ Below are some of the features that are built into the framework.
 - Built-in abstracted logging.
 - Built-in localization support through code and binding.
 - Built-in background processing.
-- Built-in platform services like `IDeviceInformant` and `IStorageProvider`.
+- Built-in platform services like [`IDeviceInformant`](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Platform/IDeviceInformant.cs) and [`IStorageProvider`](https://github.com/nativecode-dev/mobile/blob/master/src/NativeCode.Mobile.Core/Platform/IStorageProvider.cs).
 
 ## Packages
 
