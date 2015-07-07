@@ -48,7 +48,7 @@ public class ArticleViewModel : NavigableViewModel
     {
         this.ViewNextArticle = new Command(() => this.Navigator.Push<ArticleViewModel>());
     }
-    public string ArticleText { get; set; }
+    public string Text { get; set; }
     public ICommand ViewNextArticle { get; private set; }
 }
 ```
@@ -60,6 +60,7 @@ Next, we need to create a view that binds to our `ArticleViewModel` instance. We
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Demo.Views.ArticleView" IsBusy="{Binding IsBusy}" Title="{Binding Title}">
   <ScrollView Padding="20">
+    <Button Command="{Binding ViewNextArticle}" />
     <Label Text="{Binding Text}" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" />
   </ScrollView>
 </ContentPage>
