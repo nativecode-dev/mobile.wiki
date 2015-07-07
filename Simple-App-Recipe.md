@@ -1,7 +1,7 @@
 # Recipe
 
 ## (PCL) Create a Bootstrapper
-We need to first create a bootstrapper for our app that knows how to knows how to initialize the app for us, including dependencies and other facilities needed. Let's create a `AppBoostrapper` class to handle this in our PCL project. We'll be using the built-in `FormsDependencyAdapter` which relies on [SimpleInjector](https://simpleinjector.org/index.html).
+We need to first create a bootstrapper for our app that knows how to knows how to initialize the app for us, including dependencies and other facilities needed. Let's create a `AppBootstrapper` class to handle this in our PCL project. We'll be using the built-in `FormsDependencyAdapter` which relies on [SimpleInjector](https://simpleinjector.org/index.html).
 ```csharp
 public class AppBootstrapper : Bootstrapper
 {
@@ -29,10 +29,12 @@ Next, we need to create our main App class that derives from `Application` and i
 public class App : Application
 {
     private readonly AppBootstrapper bootstrapper;
-    public App()
+    public App(IDependencyModule[] modules)
     {
         this.bootstrapper = new AppBootstrapper();
-        this.bootstrapper.Initialize();
+        this.bootstrapper.Initialize(modules);
+        var presentation = DependencyResolver.Current.Resolve<IPresentationFactory>();
+        this.MainPage = presentation.GetViewFor<ArticleViewModel>().WithNavigation();
     }
 }
 ```
@@ -64,7 +66,18 @@ Next, we need to create a view that binds to our `ArticleViewModel` instance. We
 ```
 
 ## (PCL) Register the View and ViewModel binding.
-Next, we need to register our View and ViewModel with the current DI framework. Note that we're doing this inside of a IDependencyModule in order to get access to the registrar.
+Next, we need to register our View and ViewModel with the current DI framework. Note that we've already done this when setting up our `Bootstrapper`, but just to be clear on the registration itself, we'll show it again here.
 ```csharp
-PresentationFactoryRegistry.Register<ArticleView, ArticleViewModel>(registrar);
+PresentationFactoryRegistry.Register<ArticleView, ArticleViewModel>(this.DependencyAdapter);
+```
+
+## (Android) Setup our App instance and Forms
+Next, we need to setup our Android project and setup Forms like usual plus our app. Note that we're initializing the app with some `IDependencyModule`s that are provided with the framework and register various components.
+```csharp
+public override OnCreate(Bundle bundle)
+{
+    Forms.Init(this, bundle);
+    var modules = new[] { CoreDependencies.Instance, CoreAndroidDependencies.Instance, FormsDependencies.Instance, FormsAndroidDependencies.Instance };
+    this.LoadApplication(new App(modules));
+}
 ```
