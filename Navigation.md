@@ -1,6 +1,8 @@
 # Navigation
 Navigation is a fundamental part of building a great app. How a user moves and interacts with your app can make or break a user's experience.
 
+For an example to get up and running with the important parts of the framework, please see the [Simple App Recipe](https://github.com/nativecode-dev/mobile/wiki/Simple-App-Recipe).
+
 ## Principals
 Below we'll discuss the guiding principals the framework adheres to in order to provide a consistent API, allowing you to build apps the same way every time. If you're coming from another framework like [MVVMCross](https://github.com/MvvmCross/MvvmCross) or the navigation provided by [XLabs](https://github.com/XLabs/Xamarin-Forms-Labs), you might find these philosophies differ greatly.
 
