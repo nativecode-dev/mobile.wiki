@@ -1,8 +1,44 @@
 # Recipe
 
-## Create a ViewModel
+## (PCL) Create a Bootstrapper
+We need to first create a bootstrapper for our app that knows how to knows how to initialize the app for us, including dependencies and other facilities needed. Let's create a `AppBoostrapper` class to handle this in our PCL project. We'll be using the built-in `FormsDependencyAdapter` which relies on [SimpleInjector](https://simpleinjector.org/index.html).
+```csharp
+public class AppBootstrapper : Bootstrapper
+{
+    protected override DependencyAdapter CreateDependencyAdapter()
+    {
+        return new FormsDependencyAdapter();
+    }
 
-First, we need to create a `NavigableViewModel`-derived class that does something in the UI.
+    protected override void InternalInitialize()
+    {
+        this.RegisterViews();
+    }
+
+    private void RegisterViews()
+    {
+        // We'll take a look at this later.
+        PresentationFactoryRegistry.Register<ArticleView, ArticleViewModel>(this.DependencyAdapter);
+    }
+}
+```
+
+## (PCL) Create an App class
+Next, we need to create our main App class that derives from `Application` and initialize our bootstrapper.
+```csharp
+public class App : Application
+{
+    private readonly AppBootstrapper bootstrapper;
+    public App()
+    {
+        this.bootstrapper = new AppBootstrapper();
+        this.bootstrapper.Initialize();
+    }
+}
+```
+
+## (PCL) Create a ViewModel
+Next, we need to create a `NavigableViewModel`-derived class that does something in the UI.
 ``` csharp
 public class ArticleViewModel : NavigableViewModel
 {
@@ -15,7 +51,7 @@ public class ArticleViewModel : NavigableViewModel
 }
 ```
 
-## Create a View
+## (PCL) Create a View
 Next, we need to create a view that binds to our `ArticleViewModel` instance. We'll call it `ArticleView`.
 ```xaml
 <?xml version="1.0" encoding="utf-8"?>
@@ -27,7 +63,7 @@ Next, we need to create a view that binds to our `ArticleViewModel` instance. We
 </ContentPage>
 ```
 
-## Register the View and ViewModel binding.
+## (PCL) Register the View and ViewModel binding.
 Next, we need to register our View and ViewModel with the current DI framework. Note that we're doing this inside of a IDependencyModule in order to get access to the registrar.
 ```csharp
 PresentationFactoryRegistry.Register<ArticleView, ArticleViewModel>(registrar);
